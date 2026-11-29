@@ -1,15 +1,18 @@
 :root {
-  --rosso: #b3261e;
-  --rosso-scuro: #8c1d17;
-  --crema: #fbf7f0;
-  --carta: #ffffff;
-  --testo: #2b2420;
-  --testo-tenue: #6b5f57;
-  --bordo: #e8dfd3;
-  --verde: #2e7d32;
-  --raggio: 12px;
+  --sfondo: #0f0e0c;
+  --carta: #181613;
+  --carta-chiara: #211e1a;
+  --oro: #c9a45c;
+  --oro-chiaro: #e3c78d;
+  --testo: #f2ebe0;
+  --testo-tenue: #a89f91;
+  --bordo: #2e2a24;
+  --verde: #9cc69b;
+  --rosso: #e48a7c;
+  --raggio: 10px;
   --larghezza: 760px;
-  color-scheme: light;
+  --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
 }
 
 * {
@@ -25,45 +28,69 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--testo);
-  background: var(--crema);
+  background: var(--sfondo);
 }
 
 h1,
 h2,
 h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
+  font-weight: 400;
   line-height: 1.2;
 }
 
 /* Testata */
 .hero {
-  padding: 40px 20px 28px;
+  padding: 56px 20px 40px;
   text-align: center;
-  color: #fff;
-  background: linear-gradient(160deg, var(--rosso), var(--rosso-scuro));
+  background:
+    radial-gradient(ellipse at top, rgba(201, 164, 92, 0.14), transparent 70%),
+    var(--sfondo);
+  border-bottom: 1px solid var(--bordo);
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  letter-spacing: 0.04em;
+  color: var(--oro);
+}
+
+/* Filetto dorato sotto il nome */
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--oro), transparent);
 }
 
 .sottotitolo {
-  margin: 6px 0 0;
-  opacity: 0.9;
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--testo-tenue);
 }
 
 .avviso {
   max-width: var(--larghezza);
-  margin: 16px auto 0;
+  margin: 20px auto 0;
   padding: 12px 16px;
+  border: 1px solid var(--oro);
   border-radius: var(--raggio);
-  background: #fff3cd;
-  border: 1px solid #f0d78c;
+  background: rgba(201, 164, 92, 0.08);
+  color: var(--oro-chiaro);
   text-align: center;
-  font-weight: 600;
+}
+
+@media (max-width: 792px) {
+  .avviso {
+    margin-inline: 16px;
+  }
 }
 
 /* Barra categorie */
@@ -75,8 +102,8 @@ h3 {
   gap: 8px;
   overflow-x: auto;
   padding: 10px max(16px, calc((100% - var(--larghezza)) / 2));
-  background: rgba(251, 247, 240, 0.95);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 14, 12, 0.92);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--bordo);
   scrollbar-width: none;
 }
@@ -90,24 +117,31 @@ h3 {
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--bordo);
-  background: var(--carta);
-  color: var(--testo);
+  color: var(--testo-tenue);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.nav-categorie a:hover {
+  color: var(--oro-chiaro);
+  border-color: var(--oro);
 }
 
 .nav-categorie a.attiva {
-  background: var(--rosso);
-  border-color: var(--rosso);
-  color: #fff;
+  background: var(--oro);
+  border-color: var(--oro);
+  color: var(--sfondo);
 }
 
 /* Menu */
 .menu {
   max-width: var(--larghezza);
   margin: 0 auto;
-  padding: 8px 16px 32px;
+  padding: 8px 16px 40px;
 }
 
 .stato {
@@ -117,27 +151,40 @@ h3 {
 }
 
 .categoria h2 {
-  margin: 32px 0 4px;
-  font-size: 1.6rem;
-  color: var(--rosso-scuro);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 44px 0 6px;
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  color: var(--oro);
+}
+
+/* Linea sottile che prosegue dopo il nome della categoria */
+.categoria h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.5), transparent);
 }
 
 .categoria-descrizione {
   margin: 0 0 8px;
   color: var(--testo-tenue);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-style: italic;
 }
 
 .piatti {
   display: grid;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .piatto {
   display: flex;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 16px 18px;
   background: var(--carta);
   border: 1px solid var(--bordo);
   border-radius: var(--raggio);
@@ -148,7 +195,8 @@ h3 {
   width: 88px;
   height: 88px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--bordo);
 }
 
 .piatto-corpo {
@@ -165,24 +213,28 @@ h3 {
 
 .piatto h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
 }
 
 .prezzo {
   flex: none;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--oro);
   white-space: nowrap;
 }
 
 .ingredienti {
   margin: 4px 0 0;
   color: var(--testo-tenue);
+  font-size: 0.95rem;
 }
 
 .varianti {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
 }
 
@@ -190,18 +242,24 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 2px 0;
+  padding: 4px 0;
   border-bottom: 1px dotted var(--bordo);
+  color: var(--testo-tenue);
 }
 
 .varianti li:last-child {
   border-bottom: 0;
 }
 
+.varianti .prezzo {
+  font-size: 1rem;
+}
+
 .allergeni {
-  margin: 6px 0 0;
-  font-size: 0.8rem;
-  color: var(--testo-tenue);
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #8a8275;
 }
 
 .etichette {
@@ -209,58 +267,57 @@ h3 {
   flex-wrap: wrap;
   gap: 6px;
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
 }
 
 .etichetta {
-  padding: 1px 8px;
+  padding: 1px 9px;
+  border: 1px solid currentColor;
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: #f1ece4;
-  color: var(--testo);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--testo-tenue);
 }
 
 .etichetta-vegetariana,
 .etichetta-vegana {
-  background: #e3f1e4;
   color: var(--verde);
 }
 
 .etichetta-piccante {
-  background: #fde4e1;
-  color: var(--rosso-scuro);
+  color: var(--rosso);
 }
 
 .etichetta-novita,
 .etichetta-consigliata {
-  background: #fff1c7;
-  color: #7a5a00;
+  color: var(--oro);
 }
 
 .piatto.esaurito {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .piatto.esaurito h3 {
   text-decoration: line-through;
+  text-decoration-color: var(--testo-tenue);
 }
 
 .nota-esaurito {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--rosso-scuro);
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--rosso);
 }
 
 /* Piè di pagina */
 .footer {
-  padding: 28px 16px 40px;
+  padding: 36px 16px 48px;
   border-top: 1px solid var(--bordo);
   background: var(--carta);
   color: var(--testo-tenue);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .info-locale {
@@ -274,19 +331,24 @@ h3 {
 }
 
 .info-locale a {
-  color: var(--rosso);
+  color: var(--oro);
+  text-decoration: none;
+}
+
+.note {
+  font-style: italic;
 }
 
 .orari {
   display: grid;
   grid-template-columns: auto auto;
   justify-content: center;
-  gap: 2px 16px;
-  margin: 12px 0;
+  gap: 4px 18px;
+  margin: 18px 0;
 }
 
 .orari dt {
-  font-weight: 600;
+  color: var(--testo);
   text-align: right;
 }
 
