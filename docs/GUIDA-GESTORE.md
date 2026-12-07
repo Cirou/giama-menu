@@ -10,12 +10,13 @@ Il menu si modifica dal pannello di gestione, da computer o da telefono.
 2. Premi **Accedi con GitHub** e, se richiesto, inserisci utente e password del tuo account GitHub.
 3. La prima volta GitHub chiede di autorizzare l'app: conferma.
 
-## Le due sezioni
+## Le sezioni
 
 Sotto **Contenuti del sito** trovi:
 
 - **Menu**: categorie e piatti.
 - **Informazioni del locale**: nome, orari, telefono, indirizzo, note in fondo al menu e avviso in evidenza.
+- **La nostra storia** e **Gli ingredienti**: i testi delle due pagine.
 
 ## Operazioni frequenti
 

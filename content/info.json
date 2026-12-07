@@ -1,12 +1,9 @@
 {
-  "nome": "Pizzeria Giama",
-  "sottotitolo": "Pizza napoletana dal forno a legna",
+  "nome": "Giamà",
+  "sottotitolo": "Pizzeria dal 1975",
   "avviso": "",
-  "indirizzo": "Via Roma 1, Città",
-  "telefono": "+39 000 000 0000",
-  "orari": [
-    { "giorni": "Martedì – Domenica", "orario": "19:00 – 23:30" },
-    { "giorni": "Lunedì", "orario": "Chiuso" }
-  ],
-  "note": "Coperto € 1,50. Su richiesta impasto senza glutine (+ € 2,00). Per informazioni sugli allergeni chiedi al personale."
+  "indirizzo": "Vitulazio (CE)",
+  "telefono": "",
+  "orari": [],
+  "note": "Piatti e bevande possono contenere ingredienti o coadiuvanti considerati allergeni: prima di ordinare chiedi al personale."
 }

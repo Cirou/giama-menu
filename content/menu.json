@@ -1,122 +1,537 @@
 {
   "categorie": [
     {
-      "nome": "Pizze rosse",
-      "descrizione": "Impasto a lunga lievitazione (48 ore), cotto nel forno a legna.",
+      "nome": "Antipasti",
+      "icona": "tagliere",
+      "descrizione": "",
       "piatti": [
         {
-          "nome": "Marinara",
-          "ingredienti": "Pomodoro San Marzano, aglio, origano, olio extravergine d'oliva",
-          "prezzo": 5,
-          "allergeni": ["glutine"],
-          "etichette": ["vegana"],
-          "disponibile": true
+          "nome": "Il Tagliere",
+          "ingredienti": "Prosciutto crudo di Parma stagionato 24 mesi, bresaola della Valtellina, speck dell'Alto Adige, salame napoletano DOC, olive nere itrane, formaggio di pecora DOC, formaggio di capra dei Monti del Matese",
+          "prezzo": 9,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Bresaola",
+          "ingredienti": "Bresaola della Valtellina, rucola, parmigiano reggiano stagionato 18 mesi",
+          "prezzo": 7,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Caprese",
+          "ingredienti": "Mozzarella di bufala DOP, pomodoro ciliegino, origano dei Monti del Matese",
+          "prezzo": 7,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Fresella",
+          "ingredienti": "Ingredienti a scelta tra quelli presenti in tutto il menù pizza",
+          "prezzo": 7,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "nome": "Stuzzicando",
+      "icona": "patatine",
+      "descrizione": "",
+      "piatti": [
+        {
+          "nome": "Patatine",
+          "ingredienti": "",
+          "prezzo": 4,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Crocchè",
+          "ingredienti": "",
+          "prezzo": 1.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Frittelle",
+          "ingredienti": "",
+          "prezzo": 4,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Anelli di cipolla",
+          "ingredienti": "",
+          "prezzo": 3.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Polpettine",
+          "ingredienti": "",
+          "prezzo": 4,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Misto Giamà",
+          "ingredienti": "",
+          "prezzo": 5.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Alette di pollo",
+          "ingredienti": "",
+          "prezzo": 3.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Chele di granchio",
+          "ingredienti": "",
+          "prezzo": 3.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Olive all'ascolana",
+          "ingredienti": "",
+          "prezzo": 3.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Mozzarelline panate",
+          "ingredienti": "",
+          "prezzo": 3.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Bruschette al pomodoro",
+          "ingredienti": "",
+          "prezzo": 1.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Bruschette miste",
+          "ingredienti": "",
+          "prezzo": 2,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": "I prodotti di questa sezione potrebbero essere surgelati."
+    },
+    {
+      "nome": "Pizze gourmet",
+      "icona": "spicchio",
+      "descrizione": "",
+      "piatti": [
+        {
+          "nome": "Nocina",
+          "ingredienti": "Vellutata di noci, speck stagionato 18 mesi, piennolo rosso del Vesuvio, parmigiano reggiano stagionato 12 mesi, mozzarella di bufala DOP, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Vellutata",
+          "ingredienti": "Vellutata di zucca, salsiccia fresca 30% suino 70% bufala, piennolo rosso del Vesuvio, pecorino romano stagionato 12 mesi, mozzarella di bufala DOP, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Alice",
+          "ingredienti": "Colatura di alici di Cetara, aglio dell'Ufita, datterino giallo campano, olio EVO",
+          "prezzo": 9,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Colonnina",
+          "ingredienti": "Mozzarella vaccina, provola affumicata in paglia, lardo di Colonnata, pepe nero campano",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Carciofina",
+          "ingredienti": "Crema di carciofo bianco di Pertosa Slow Food, speck stagionato 18 mesi, mozzarella di bufala DOP, filetto di pomodoro secco, parmigiano reggiano stagionato 24 mesi, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Tonnata",
+          "ingredienti": "Mozzarella di bufala DOP, zest di limone di Sorrento, filetto di tonno rosso del Mediterraneo",
+          "prezzo": 9,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Porcina",
+          "ingredienti": "Crema di porcini, mozzarella di bufala DOP, salsiccia fresca di suino paesano, pomodori ciliegino, pecorino romano stagionato 12 mesi, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Cremosa",
+          "ingredienti": "Crema di pomodoro secco e pistacchio, mozzarella di bufala DOP, pancetta arrotolata paesana, granella di pistacchio, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": "Gli abbinamenti sono studiati ingrediente per ingrediente: consigliamo di non modificarli. Fuori stagione usiamo conserve artigianali."
+    },
+    {
+      "nome": "Pizze classiche",
+      "icona": "pizza",
+      "descrizione": "",
+      "piatti": [
+        {
+          "nome": "Napoletana",
+          "ingredienti": "Pomodoro San Marzano DOP, aglio dell'Ufita, origano dei Monti del Matese, olio EVO",
+          "prezzo": 4.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         },
         {
           "nome": "Margherita",
-          "ingredienti": "Pomodoro, fior di latte, basilico, olio extravergine d'oliva",
-          "prezzo": 6,
-          "allergeni": ["glutine", "latte"],
-          "etichette": ["vegetariana"],
-          "disponibile": true
+          "ingredienti": "Pomodoro San Marzano DOP, fior di latte del Matese, olio EVO",
+          "prezzo": 5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Marinara",
+          "ingredienti": "Pomodoro San Marzano DOP, alici di menaica, capperi di Salina piccoli, olio EVO",
+          "prezzo": 5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         },
         {
           "nome": "Diavola",
-          "ingredienti": "Pomodoro, fior di latte, salame piccante, basilico",
-          "prezzo": 7.5,
-          "allergeni": ["glutine", "latte"],
-          "etichette": ["piccante"],
-          "disponibile": true
+          "ingredienti": "Pomodoro San Marzano DOP, fior di latte del Matese, salame pezzente piccante, olio EVO",
+          "prezzo": 6,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Margherita DOP",
+          "ingredienti": "Pomodoro San Marzano DOP, mozzarella fresca di bufala DOP, olio EVO",
+          "prezzo": 6.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Completa",
+          "ingredienti": "Pomodoro San Marzano DOP, fior di latte del Matese, prosciutto cotto di Parma, olive itrane, salame piccante pezzente, funghi champignon e carciofini di coltura biologica, olio EVO",
+          "prezzo": 9.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         },
         {
           "nome": "Capricciosa",
-          "ingredienti": "Pomodoro, fior di latte, prosciutto cotto, funghi, carciofini, olive nere",
+          "ingredienti": "Pomodoro San Marzano DOP, fior di latte del Matese, prosciutto cotto di Parma, funghi champignon e carciofini di coltura biologica, olio EVO",
           "prezzo": 8.5,
-          "allergeni": ["glutine", "latte"],
+          "disponibile": true,
           "etichette": [],
-          "disponibile": true
-        }
-      ]
-    },
-    {
-      "nome": "Pizze bianche",
-      "descrizione": "",
-      "piatti": [
+          "allergeni": []
+        },
         {
           "nome": "Quattro formaggi",
-          "ingredienti": "Fior di latte, gorgonzola, provola affumicata, parmigiano reggiano",
+          "ingredienti": "Crema ai quattro formaggi, fior di latte del Matese, olio EVO",
+          "prezzo": 6,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "nome": "Pizze Giamà",
+      "icona": "pizza",
+      "descrizione": "",
+      "piatti": [
+        {
+          "nome": "Ncopp o Cavaiuol",
+          "ingredienti": "Crema di tartufo estivo, pomodorino ciliegino, salame napoletano, pomodoro San Marzano DOP, fior di latte del Matese, olio EVO",
           "prezzo": 8,
-          "allergeni": ["glutine", "latte"],
-          "etichette": ["vegetariana"],
-          "disponibile": true
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         },
         {
-          "nome": "Salsiccia e friarielli",
-          "ingredienti": "Fior di latte, salsiccia, friarielli, peperoncino",
+          "nome": "Aret a carrar",
+          "ingredienti": "Crema ai quattro formaggi, prosciutto crudo di Parma stagionato 24 mesi secondo antichi metodi di stagionatura, rucola, fior di latte del Matese, olio EVO",
+          "prezzo": 8,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Abbasc' o tuf",
+          "ingredienti": "Salsiccia fresca di suino allevato nell'alto casertano, broccoli di Partenopoli, fior di latte del Matese, olio EVO",
+          "prezzo": 7.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Mies' a roc",
+          "ingredienti": "Fagioli borlotto di Pesariis, cipolla rossa di Tropea, aglio dell'Ufita, origano dei Monti del Matese, peperoncino, fior di latte del Matese, pomodoro San Marzano DOP, olio EVO",
+          "prezzo": 8,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Mies' o vic",
+          "ingredienti": "Melanzane, zucchine, peperoni provenienti da un'azienda agricola del territorio, fior di latte del Matese, pomodoro San Marzano DOP, olio EVO",
+          "prezzo": 7.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Ncopp a chies",
+          "ingredienti": "Bresaola della Valtellina, pomodorino ciliegino, rucola, scaglie di parmigiano reggiano stagionato 48 mesi, fior di latte del Matese, olio EVO",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Ncopp o pusulon",
+          "ingredienti": "Speck dell'Alto Adige, pomodorino ciliegino, rucola, parmigiano reggiano stagionato 48 mesi, fior di latte del Matese, olio EVO",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Abbasc' a cappell",
+          "ingredienti": "Pesto di basilico bio, pomodorino ciliegino, rucola, scaglie di parmigiano reggiano stagionato 48 mesi, prosciutto crudo di Parma stagionato 24 mesi, fior di latte del Matese, olio EVO",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Ncopp o munticiell",
+          "ingredienti": "Pesto di basilico bio, pomodoro secco Slow Food, pecorino romano DOP stagionato 24 mesi, fior di latte del Matese, olio EVO",
+          "prezzo": 8,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "nome": "Insalatone",
+      "icona": "insalata",
+      "descrizione": "",
+      "piatti": [
+        {
+          "nome": "Colorata",
+          "ingredienti": "Insalata verde, radicchio, pomodorino ciliegino, mozzarella di bufala DOP, prosciutto cotto di Parma, mais italiano fresco",
+          "prezzo": 7.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Miss Italia",
+          "ingredienti": "Insalata verde, carote, sedano, mais fresco italiano, pomodorino ciliegino",
+          "prezzo": 7,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Marea",
+          "ingredienti": "Insalata verde, pomodorino ciliegino, rucola, tonno del Mediterraneo, olive nere itrane, mais fresco italiano, carciofo di Pertosa",
+          "prezzo": 8,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Acciù",
+          "ingredienti": "Insalata verde, olive da tavola campane, acciughe campane, pomodorino ciliegino, sedano, capperi di Salina piccoli",
+          "prezzo": 7,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Gnam",
+          "ingredienti": "Insalata verde, rucola, pomodorino ciliegino, cotoletta di pollo, carciofo di Pertosa, parmigiano reggiano stagionato 18 mesi, crostini di pane di pizza",
           "prezzo": 9,
-          "allergeni": ["glutine", "latte"],
-          "etichette": ["consigliata", "piccante"],
-          "disponibile": true
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        }
+      ],
+      "note": ""
+    },
+    {
+      "nome": "Panini",
+      "icona": "panino",
+      "descrizione": "Tutti i panini sono serviti con patatine fritte.",
+      "piatti": [
+        {
+          "nome": "Classico",
+          "ingredienti": "Hamburger di manzo 100% italiano, formaggio fuso, insalata iceberg, pomodoro ciliegino",
+          "prezzo": 9,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         },
         {
-          "nome": "Mortadella e pistacchio",
-          "ingredienti": "Fior di latte, mortadella, granella di pistacchio, stracciatella",
+          "nome": "Maialino",
+          "ingredienti": "Salsiccia di maiale allevato nell'alto casertano, provola affumicata in paglia, melanzane del territorio grigliate",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Il Pollo",
+          "ingredienti": "Petto di pollo panato, mozzarella di bufala DOP, insalata iceberg, pomodoro ciliegino",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Friariello",
+          "ingredienti": "Salsiccia 70% suino 30% bufala, broccoli di Partenopoli, scaglie di provolone del Monaco DOP",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Tonnino",
+          "ingredienti": "Filetto di tonno del Mediterraneo, mozzarella di bufala DOP, pomodoro ciliegino, insalata iceberg",
+          "prezzo": 8.5,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Completo",
+          "ingredienti": "Hamburger di manzo 100% italiano, anelli di cipolla, formaggio fuso, lattuga, pancetta di suino allevato nell'alto casertano, salsa BBQ",
           "prezzo": 10,
-          "allergeni": ["glutine", "latte", "frutta_a_guscio"],
-          "etichette": ["novita"],
-          "disponibile": false
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         }
-      ]
+      ],
+      "note": ""
     },
     {
-      "nome": "Fritti",
+      "nome": "Bibite",
+      "icona": "boccale",
       "descrizione": "",
       "piatti": [
         {
-          "nome": "Supplì",
-          "ingredienti": "Riso, ragù, mozzarella, panatura",
+          "nome": "Birra alla spina artigianale",
+          "ingredienti": "Fatta su nostra ricetta, più digeribile grazie ai pochi lieviti e zuccheri",
+          "prezzo": null,
+          "varianti": [
+            {
+              "nome": "0,2 l",
+              "prezzo": 2.5
+            },
+            {
+              "nome": "0,3 l",
+              "prezzo": 4
+            },
+            {
+              "nome": "0,4 l",
+              "prezzo": 4.5
+            }
+          ],
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Acqua (0,75 l)",
+          "ingredienti": "",
           "prezzo": 2.5,
-          "allergeni": ["glutine", "latte", "uova", "sedano"],
+          "disponibile": true,
           "etichette": [],
-          "disponibile": true
+          "allergeni": []
         },
         {
-          "nome": "Patatine fritte",
+          "nome": "Coca-Cola",
           "ingredienti": "",
-          "prezzo": 4,
-          "allergeni": [],
-          "etichette": ["vegana"],
-          "disponibile": true
+          "prezzo": 2,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
+        },
+        {
+          "nome": "Fanta",
+          "ingredienti": "",
+          "prezzo": 2,
+          "disponibile": true,
+          "etichette": [],
+          "allergeni": []
         }
-      ]
+      ],
+      "note": "Abbiamo anche una selezione di birre artigianali e di vini: chiedi al personale."
     },
     {
-      "nome": "Bevande",
-      "descrizione": "",
-      "piatti": [
-        {
-          "nome": "Acqua naturale o frizzante",
-          "ingredienti": "",
-          "allergeni": [],
-          "etichette": [],
-          "disponibile": true,
-          "varianti": [
-            { "nome": "0,5 l", "prezzo": 1.5 },
-            { "nome": "1 l", "prezzo": 2.5 }
-          ]
-        },
-        {
-          "nome": "Birra alla spina",
-          "ingredienti": "",
-          "allergeni": ["glutine"],
-          "etichette": [],
-          "disponibile": true,
-          "varianti": [
-            { "nome": "Piccola 0,2 l", "prezzo": 3 },
-            { "nome": "Media 0,4 l", "prezzo": 5 }
-          ]
-        }
-      ]
+      "nome": "Dolci",
+      "icona": "dolce",
+      "descrizione": "Per finire, chiedi al personale quali dolci ci sono.",
+      "piatti": [],
+      "note": ""
     }
   ]
 }

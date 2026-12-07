@@ -1,0 +1,30 @@
+{
+  "titolo": "Gli ingredienti",
+  "voci": [
+    {
+      "titolo": "Farina",
+      "icona": "farina",
+      "testo": "Solo da molini che lavorano come da tradizione, per un impasto elastico e stabile."
+    },
+    {
+      "titolo": "Ortaggi",
+      "icona": "ortaggi",
+      "testo": "Freschi e di stagione, da piccoli coltivatori del posto."
+    },
+    {
+      "titolo": "Latticini",
+      "icona": "latticini",
+      "testo": "Formaggi e latticini artigianali della nostra zona."
+    },
+    {
+      "titolo": "Salumi",
+      "icona": "salumi",
+      "testo": "Nostrani e naturali: carne, sale e spezie, senza nitriti né nitrati."
+    },
+    {
+      "titolo": "Lavorazione",
+      "icona": "lavorazione",
+      "testo": "Circa 24/48 ore di lievitazione a temperatura controllata, per una pizza leggera e fragrante."
+    }
+  ]
+}

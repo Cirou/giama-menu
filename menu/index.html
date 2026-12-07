@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141615" />
+    <title>Menu – Giamà</title>
+    <meta name="description" content="Il menu di Giamà a Vitulazio: antipasti, pizze gourmet e classiche, insalatone, panini e bibite." />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preload" href="../assets/font/sacramento-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/style.css?v=3" />
+    <script src="../assets/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="menu" data-root="../">
+    <header class="barra">
+      <a class="barra-logo" href="../"><img src="../assets/img/logo-scritta.svg" alt="Giamà, torna alla home" width="109" height="30" /></a>
+      <nav class="barra-nav" aria-label="Pagine del sito">
+        <a href="../menu/" aria-current="page">Menu</a>
+        <a href="../storia/">Storia</a>
+        <a href="../ingredienti/">Ingredienti</a>
+      </nav>
+    </header>
+
+    <div id="avviso" class="avviso" hidden></div>
+
+    <h1 class="nascosto">Menu</h1>
+    <nav id="nav-categorie" class="nav-categorie" aria-label="Categorie del menu"></nav>
+
+    <main id="contenuto">
+      <p class="stato">Caricamento del menu…</p>
+      <noscript><p class="stato">Per vedere il menu attiva JavaScript nel browser.</p></noscript>
+    </main>
+
+    <footer id="piede" class="piede"></footer>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "titolo": "La nostra storia",
+  "sezioni": [
+    {
+      "titolo": "Fatta di persone",
+      "icona": "persone",
+      "testo": "Dal 1975 Giamà è l'incontro di due generazioni: il mestiere imparato in una vita e la voglia di provare sapori nuovi.\n\nChi si siede da noi è un ospite di casa. Per questo curiamo ogni dettaglio, senza complicare le cose."
+    },
+    {
+      "titolo": "Il territorio",
+      "icona": "territorio",
+      "testo": "Siamo di Vitulazio, in provincia di Caserta, e gran parte di quello che usiamo arriva da piccoli produttori della zona.\n\nAnche i nomi delle Pizze Giamà sono un omaggio al paese: richiamano le sue strade più antiche."
+    }
+  ]
+}

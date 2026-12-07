@@ -3,28 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f0e0c" />
-    <title>Menu</title>
-    <meta name="description" content="Il nostro menu: pizze, fritti e bevande." />
-    <link rel="stylesheet" href="assets/style.css" />
-    <script src="assets/app.js" defer></script>
+    <meta name="theme-color" content="#141615" />
+    <title>Giamà – Pizzeria a Vitulazio</title>
+    <meta name="description" content="Giamà, pizzeria a Vitulazio (CE) dal 1975: il menu, la storia e gli ingredienti." />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="preload" href="assets/font/sacramento-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style.css?v=3" />
+    <script src="assets/app.js?v=3" defer></script>
   </head>
-  <body>
-    <header class="hero">
-      <h1 id="nome-locale">Menu</h1>
-      <p id="sottotitolo" class="sottotitolo"></p>
-    </header>
-
+  <body data-pagina="home" data-root="">
     <div id="avviso" class="avviso" hidden></div>
 
-    <nav id="nav-categorie" class="nav-categorie" aria-label="Categorie del menu"></nav>
+    <main class="home">
+      <h1 class="home-logo"><img src="assets/img/logo.svg" alt="Giamà" width="1840" height="1630" /></h1>
+      <p id="sottotitolo" class="home-sottotitolo">Pizzeria dal 1975</p>
 
-    <main id="menu" class="menu" aria-live="polite">
-      <p class="stato">Caricamento del menu…</p>
+      <nav class="home-link" aria-label="Pagine del sito">
+        <a class="tessera tessera-menu" href="menu/">
+          <svg class="icona" aria-hidden="true"><use href="assets/img/icone.svg#spicchio" /></svg>
+          <span>Il menu</span>
+        </a>
+        <a class="tessera" href="storia/">
+          <svg class="icona" aria-hidden="true"><use href="assets/img/icone.svg#persone" /></svg>
+          <span>La storia</span>
+        </a>
+        <a class="tessera" href="ingredienti/">
+          <svg class="icona" aria-hidden="true"><use href="assets/img/icone.svg#ortaggi" /></svg>
+          <span>Gli ingredienti</span>
+        </a>
+      </nav>
     </main>
 
-    <footer class="footer">
-      <section id="info-locale" class="info-locale"></section>
-    </footer>
+    <footer id="piede" class="piede"></footer>
   </body>
 </html>

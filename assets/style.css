@@ -1,111 +1,276 @@
+/* Stile "lavagna e carta", ripreso dal menu stampato di Giamà. */
+
+@font-face {
+  font-family: "Sacramento";
+  src: url("font/sacramento-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("font/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --sfondo: #0f0e0c;
-  --carta: #181613;
-  --carta-chiara: #211e1a;
-  --oro: #c9a45c;
-  --oro-chiaro: #e3c78d;
-  --testo: #f2ebe0;
-  --testo-tenue: #a89f91;
-  --bordo: #2e2a24;
-  --verde: #9cc69b;
-  --rosso: #e48a7c;
-  --raggio: 10px;
-  --larghezza: 760px;
-  --serif: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+  --lavagna: #141615;
+  --gesso: #f7f7f5;
+  --gesso-tenue: #b9bebb;
+  --linea: rgba(247, 247, 245, 0.75);
+  --linea-tenue: rgba(247, 247, 245, 0.22);
+  --carta: #dcdfdc;
+  --carta-verde: #cfd8d1;
+  --inchiostro: #333031;
+  --larghezza: 960px;
+  --margine: 20px;
+  --corsivo: "Sacramento", "Snell Roundhand", "Segoe Script", cursive;
+  /* Grana leggera, come gesso sulla lavagna o fibra della carta. */
+  --grana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: 52px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.55;
-  color: var(--testo);
-  background: var(--sfondo);
+  color: var(--gesso);
+  background-color: var(--lavagna);
+  background-image: var(--grana), radial-gradient(ellipse 90% 60% at 50% 30%, #1e2221, transparent);
+  background-size: 240px, 100% 100vh;
+  background-repeat: repeat, no-repeat;
+}
+
+main {
+  flex: 1;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-/* Testata */
-.hero {
-  padding: 56px 20px 40px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at top, rgba(201, 164, 92, 0.14), transparent 70%),
-    var(--sfondo);
-  border-bottom: 1px solid var(--bordo);
-}
-
-.hero h1 {
+h3,
+p {
   margin: 0;
-  font-size: clamp(2.2rem, 8vw, 3.4rem);
-  letter-spacing: 0.04em;
-  color: var(--oro);
 }
 
-/* Filetto dorato sotto il nome */
-.hero h1::after {
-  content: "";
-  display: block;
-  width: 64px;
+/* Il corsivo è sottile: un filo di contorno lo avvicina al tratto del menu originale. */
+h1,
+h2,
+h3,
+.tessera span {
+  font-family: var(--corsivo);
+  font-weight: 400;
+  line-height: 1.15;
+  -webkit-text-stroke: 0.6px currentColor;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.icona {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nascosto {
+  position: absolute;
+  width: 1px;
   height: 1px;
-  margin: 18px auto 0;
-  background: linear-gradient(90deg, transparent, var(--oro), transparent);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.sottotitolo {
-  margin: 14px 0 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--testo-tenue);
+.stato {
+  padding: 64px var(--margine);
+  text-align: center;
+  color: var(--gesso-tenue);
 }
 
 .avviso {
-  max-width: var(--larghezza);
-  margin: 20px auto 0;
-  padding: 12px 16px;
-  border: 1px solid var(--oro);
-  border-radius: var(--raggio);
-  background: rgba(201, 164, 92, 0.08);
-  color: var(--oro-chiaro);
+  padding: 12px var(--margine);
+  background: var(--carta);
+  color: var(--inchiostro);
   text-align: center;
+  font-weight: 600;
 }
 
-@media (max-width: 792px) {
-  .avviso {
-    margin-inline: 16px;
+/* ---------- Home ---------- */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px var(--margine) 24px;
+}
+
+.home-logo img {
+  display: block;
+  width: min(62vw, 270px);
+  height: auto;
+}
+
+.home-sottotitolo {
+  margin: 24px 0 36px;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--gesso-tenue);
+}
+
+.home-link {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.tessera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 10px 16px;
+  border: 1px solid var(--linea);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tessera .icona {
+  width: 52px;
+  height: 52px;
+}
+
+.tessera span {
+  font-size: 1.75rem;
+}
+
+.tessera-menu {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  border-color: var(--carta);
+  background: var(--grana), linear-gradient(120deg, var(--carta), var(--carta-verde));
+  color: var(--inchiostro);
+}
+
+.tessera-menu .icona {
+  width: 68px;
+  height: 68px;
+  stroke-width: 2;
+}
+
+.tessera-menu span {
+  font-size: 2.8rem;
+}
+
+@media (hover: hover) {
+  .tessera:not(.tessera-menu):hover {
+    background: rgba(247, 247, 245, 0.08);
+  }
+
+  .tessera-menu:hover {
+    background: var(--grana), #fff;
   }
 }
 
-/* Barra categorie */
+/* ---------- Barra in alto ---------- */
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 14px var(--margine);
+}
+
+.barra-logo img {
+  display: block;
+  width: auto;
+  height: clamp(22px, 7.4vw, 28px);
+}
+
+.barra-nav {
+  display: flex;
+  gap: clamp(9px, 3.6vw, 28px);
+  font-size: 0.85rem;
+}
+
+.barra-nav a {
+  padding: 8px 0;
+  color: var(--gesso-tenue);
+  text-decoration: none;
+}
+
+.barra-nav a:hover,
+.barra-nav a[aria-current] {
+  color: var(--gesso);
+}
+
+.barra-nav a[aria-current] {
+  box-shadow: 0 1px 0 currentColor;
+}
+
+/* ---------- Menu ---------- */
+
 .nav-categorie {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
-  gap: 8px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 10px max(16px, calc((100% - var(--larghezza)) / 2));
-  background: rgba(15, 14, 12, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--bordo);
+  padding: 6px max(12px, calc((100% - var(--larghezza)) / 2 + 12px));
+  background: var(--lavagna);
+  border-block: 1px solid var(--linea-tenue);
   scrollbar-width: none;
+}
+
+.nav-categorie:empty {
+  display: none;
 }
 
 .nav-categorie::-webkit-scrollbar {
@@ -114,229 +279,376 @@ h3 {
 
 .nav-categorie a {
   flex: none;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--bordo);
-  color: var(--testo-tenue);
+  padding: 8px 12px;
+  color: var(--gesso-tenue);
+  font-size: 0.875rem;
   text-decoration: none;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
 .nav-categorie a:hover {
-  color: var(--oro-chiaro);
-  border-color: var(--oro);
+  color: var(--gesso);
+}
+
+.nav-categorie a:focus-visible {
+  outline-offset: -2px;
 }
 
 .nav-categorie a.attiva {
-  background: var(--oro);
-  border-color: var(--oro);
-  color: var(--sfondo);
+  background: var(--carta);
+  color: var(--inchiostro);
 }
 
-/* Menu */
-.menu {
-  max-width: var(--larghezza);
-  margin: 0 auto;
-  padding: 8px 16px 40px;
+/* Fascia chiara che apre ogni categoria, come le pagine divisorie del menu stampato. */
+.fascia {
+  overflow: hidden;
+  background: var(--grana), linear-gradient(110deg, #e6e7e5, var(--carta-verde) 60%, var(--carta));
+  color: var(--inchiostro);
 }
 
-.stato {
-  padding: 48px 0;
-  text-align: center;
-  color: var(--testo-tenue);
-}
-
-.categoria h2 {
+.fascia-interno {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin: 44px 0 6px;
-  font-size: 1.7rem;
-  letter-spacing: 0.03em;
-  color: var(--oro);
+  max-width: var(--larghezza);
+  min-height: 104px;
+  margin: 0 auto;
+  padding: 16px 120px 16px var(--margine);
 }
 
-/* Linea sottile che prosegue dopo il nome della categoria */
-.categoria h2::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(201, 164, 92, 0.5), transparent);
+.fascia h2 {
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+  -webkit-text-stroke-width: 1px;
+}
+
+.fascia .icona {
+  position: absolute;
+  right: 4px;
+  bottom: -18px;
+  width: 116px;
+  height: 116px;
+  stroke-width: 1.8;
+}
+
+.categoria-corpo {
+  max-width: var(--larghezza);
+  margin: 0 auto;
+  padding: 28px var(--margine) 48px;
 }
 
 .categoria-descrizione {
-  margin: 0 0 8px;
-  color: var(--testo-tenue);
-  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.categoria-descrizione:last-child {
+  margin: 0;
+}
+
+.categoria-note {
+  margin-top: 24px;
+  max-width: 62ch;
+  font-size: 0.85rem;
   font-style: italic;
+  color: var(--gesso-tenue);
 }
 
 .piatti {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 10px 40px;
 }
 
-.piatto {
-  display: flex;
-  gap: 14px;
-  padding: 16px 18px;
-  background: var(--carta);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-}
-
-.foto {
-  flex: none;
-  width: 88px;
-  height: 88px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--bordo);
-}
-
-.piatto-corpo {
-  flex: 1;
-  min-width: 0;
-}
-
-.piatto-testa {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+@media (min-width: 760px) {
+  .piatti {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .piatto h3 {
-  margin: 0;
-  font-size: 1.2rem;
-  letter-spacing: 0.01em;
+  font-size: 1.9rem;
+}
+
+.piatto h3 small {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  -webkit-text-stroke: 0;
 }
 
 .prezzo {
   flex: none;
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums lining-nums;
-  color: var(--oro);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+/* Riquadro con il nome che interrompe il bordo superiore. */
+.piatto-riquadro {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+  border: 1px solid var(--linea);
+  border-top: 0;
+}
+
+.piatto-riquadro .piatto-testa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: -0.5rem;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.piatto-riquadro .piatto-testa::before,
+.piatto-riquadro .piatto-testa::after {
+  content: "";
+  flex: 1;
+  min-width: 10px;
+  border-top: 1px solid var(--linea);
+}
+
+.piatto-riquadro .piatto-corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.piatto-riquadro .piatto-corpo > .prezzo {
+  margin-top: auto;
+  text-align: right;
+  font-size: 1.05rem;
+}
+
+/* Riga "nome ——— prezzo". */
+.piatto-riga {
+  align-self: center;
+}
+
+.piatto-riquadro + .piatto-riga {
+  margin-top: 14px;
+}
+
+.piatto-riga .piatto-testa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.piatto-riga .piatto-testa::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  min-width: 16px;
+  border-top: 1px solid var(--linea);
+}
+
+.piatto-riga .prezzo {
+  order: 2;
+}
+
+.piatto-riga .piatto-corpo:empty {
+  display: none;
+}
+
 .ingredienti {
-  margin: 4px 0 0;
-  color: var(--testo-tenue);
   font-size: 0.95rem;
 }
 
+.foto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
 .varianti {
-  list-style: none;
-  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 8px;
+  margin: 4px 0;
   padding: 0;
+  list-style: none;
 }
 
 .varianti li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 0;
-  border-bottom: 1px dotted var(--bordo);
-  color: var(--testo-tenue);
-}
-
-.varianti li:last-child {
-  border-bottom: 0;
-}
-
-.varianti .prezzo {
-  font-size: 1rem;
-}
-
-.allergeni {
-  margin: 8px 0 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: #8a8275;
+  display: grid;
+  padding: 8px 4px;
+  border: 1px solid var(--linea-tenue);
+  text-align: center;
 }
 
 .etichette {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  list-style: none;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.etichetta {
-  padding: 1px 9px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--testo-tenue);
+.etichette li {
+  padding: 1px 8px;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-.etichetta-vegetariana,
-.etichetta-vegana {
-  color: var(--verde);
+.allergeni {
+  font-size: 0.8rem;
+  color: var(--gesso-tenue);
 }
 
-.etichetta-piccante {
-  color: var(--rosso);
-}
-
-.etichetta-novita,
-.etichetta-consigliata {
-  color: var(--oro);
-}
-
-.piatto.esaurito {
+.esaurito h3,
+.esaurito .ingredienti,
+.esaurito .prezzo {
   opacity: 0.5;
 }
 
-.piatto.esaurito h3 {
+.esaurito h3 {
   text-decoration: line-through;
-  text-decoration-color: var(--testo-tenue);
+  text-decoration-thickness: 1px;
 }
 
 .nota-esaurito {
-  margin: 8px 0 0;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-style: italic;
-  color: var(--rosso);
 }
 
-/* Piè di pagina */
-.footer {
-  padding: 36px 16px 48px;
-  border-top: 1px solid var(--bordo);
-  background: var(--carta);
-  color: var(--testo-tenue);
-  font-size: 0.9rem;
-}
+/* ---------- Storia e ingredienti ---------- */
 
-.info-locale {
+.pagina-testo {
+  width: 100%;
   max-width: var(--larghezza);
   margin: 0 auto;
-  text-align: center;
+  padding: 32px var(--margine) 56px;
 }
 
-.info-locale p {
-  margin: 6px 0;
+.pagina-testo h1 {
+  margin-bottom: 36px;
+  font-size: clamp(3rem, 13vw, 4.4rem);
+  -webkit-text-stroke-width: 1px;
 }
 
-.info-locale a {
-  color: var(--oro);
+.testo h2 {
+  margin-bottom: 8px;
+  font-size: 2.3rem;
+}
+
+.testo p {
+  max-width: 58ch;
+}
+
+.testo p + p {
+  margin-top: 0.8em;
+}
+
+.storia {
+  display: grid;
+  gap: 48px;
+}
+
+.storia .testo {
+  display: grid;
+  gap: 20px;
+}
+
+.storia .testo > div {
+  padding-left: 20px;
+  border-left: 1px solid var(--linea);
+}
+
+.storia .icona {
+  width: 120px;
+  height: 120px;
+  stroke-width: 1;
+}
+
+@media (min-width: 700px) {
+  .storia .testo {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .storia .icona {
+    width: 200px;
+    height: 200px;
+    stroke-width: 0.8;
+  }
+}
+
+.ingredienti-elenco {
+  display: grid;
+  gap: 16px;
+}
+
+.ingredienti-elenco .testo {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid var(--linea);
+}
+
+/* Voce senza icona */
+.ingredienti-elenco .testo > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.ingredienti-elenco .icona {
+  width: 76px;
+  height: 76px;
+  stroke-width: 1.3;
+}
+
+@media (min-width: 760px) {
+  .ingredienti-elenco {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vai-al-menu {
+  margin-top: 40px;
+}
+
+.bottone {
+  display: inline-block;
+  padding: 13px 26px;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.note {
-  font-style: italic;
+.bottone:hover {
+  background: #fff;
+}
+
+/* ---------- Piè di pagina ---------- */
+
+.piede {
+  padding: 24px var(--margine) 36px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--gesso-tenue);
+}
+
+.piede > * + * {
+  margin-top: 12px;
+}
+
+.piede-logo {
+  display: block;
+  height: 30px;
+  margin: 0 auto;
+}
+
+.piede .note {
+  max-width: 60ch;
+  margin-inline: auto;
 }
 
 .orari {
@@ -344,22 +656,14 @@ h3 {
   grid-template-columns: auto auto;
   justify-content: center;
   gap: 4px 18px;
-  margin: 18px 0;
 }
 
 .orari dt {
-  color: var(--testo);
+  color: var(--gesso);
   text-align: right;
 }
 
 .orari dd {
   margin: 0;
   text-align: left;
-}
-
-@media (max-width: 420px) {
-  .foto {
-    width: 72px;
-    height: 72px;
-  }
 }

@@ -1,6 +1,6 @@
-# Giama – menu online
+# Giamà – sito e menu online
 
-Sito statico che mostra il menu della pizzeria, con un pannello `/admin` da cui il gestore lo modifica senza toccare codice.
+Sito statico della pizzeria Giamà: una home con il menu, la storia e gli ingredienti, più un pannello `/admin` da cui il gestore lo modifica senza toccare codice.
 
 - **Nessun backend**: il sito è HTML/CSS/JS servito da GitHub Pages, i dati sono file JSON nel repository.
 - **Pannello di gestione**: [Sveltia CMS](https://sveltiacms.app/), che salva le modifiche come commit su GitHub. Pages ripubblica il sito in circa un minuto.
@@ -9,11 +9,16 @@ Sito statico che mostra il menu della pizzeria, con un pannello `/admin` da cui 
 ## Struttura
 
 ```
-index.html          pagina pubblica del menu
-assets/app.js       legge i JSON e costruisce la pagina
-assets/style.css    stile (mobile-first)
-content/menu.json   categorie e piatti
-content/info.json   nome, orari, contatti, avvisi
+index.html              home
+menu/ storia/ ingredienti/  pagine interne
+assets/app.js           legge i JSON e costruisce le pagine
+assets/style.css        stile (mobile-first)
+assets/img/             logo (SVG) e disegni (icone.svg)
+assets/font/            caratteri Sacramento e Montserrat (licenza OFL)
+content/menu.json       categorie e piatti
+content/info.json       nome, orari, contatti, avvisi
+content/storia.json     testi della pagina Storia
+content/ingredienti.json  testi della pagina Ingredienti
 images/             foto caricate dal pannello
 admin/index.html    pannello di gestione (Sveltia CMS)
 admin/config.yml    campi modificabili dal pannello
@@ -37,7 +42,7 @@ npx serve -l 8080 .
 
 ### 1. GitHub Pages
 
-1. Il repository è **privato**: GitHub Pages su repository privati richiede GitHub Pro. Il menu non contiene dati riservati, quindi la strada gratuita è renderlo **pubblico** (Settings → General → Danger Zone → Change visibility).
+1. Il repository deve essere **pubblico**: su quelli privati GitHub Pages richiede GitHub Pro.
 2. Settings → Pages → *Build and deployment* → Source: **Deploy from a branch**, branch `main`, cartella `/ (root)`.
 3. Il sito sarà su `https://cirou.github.io/giama-menu/`. Se usi un dominio personalizzato, aggiorna `site_url` e `display_url` in `admin/config.yml`.
 
@@ -67,4 +72,4 @@ Ogni salvataggio è un commit firmato con il suo utente: lo storico del reposito
 
 ### 4. QR code per i tavoli
 
-Genera un QR code che punti a `https://cirou.github.io/giama-menu/`. Il link resta lo stesso anche quando il menu cambia, quindi i QR stampati non vanno mai rifatti.
+Genera un QR code che punti a `https://cirou.github.io/giama-menu/menu/` (apre subito il menu, senza passare dalla home). Il link resta lo stesso anche quando il menu cambia, quindi i QR stampati non vanno mai rifatti.
