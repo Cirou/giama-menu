@@ -76,7 +76,6 @@ p {
   margin: 0;
 }
 
-/* Il corsivo è sottile: un filo di contorno lo avvicina al tratto del menu originale. */
 h1,
 h2,
 h3,
@@ -84,7 +83,6 @@ h3,
   font-family: var(--corsivo);
   font-weight: 400;
   line-height: 1.15;
-  -webkit-text-stroke: 0.6px currentColor;
 }
 
 a {
@@ -318,7 +316,6 @@ a {
 
 .fascia h2 {
   font-size: clamp(2.6rem, 11vw, 3.4rem);
-  -webkit-text-stroke-width: 1px;
 }
 
 .fascia .icona {
@@ -364,14 +361,13 @@ a {
 }
 
 .piatto h3 {
-  font-size: 1.9rem;
+  font-size: 2rem;
 }
 
 .piatto h3 small {
   font-family: "Montserrat", system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
-  -webkit-text-stroke: 0;
 }
 
 .prezzo {
@@ -528,7 +524,6 @@ a {
 .pagina-testo h1 {
   margin-bottom: 36px;
   font-size: clamp(3rem, 13vw, 4.4rem);
-  -webkit-text-stroke-width: 1px;
 }
 
 .testo h2 {
