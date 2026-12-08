@@ -7,8 +7,10 @@ Il menu si modifica dal pannello di gestione, da computer o da telefono.
 ## Entrare
 
 1. Apri l'indirizzo del pannello.
-2. Premi **Accedi con GitHub** e, se richiesto, inserisci utente e password del tuo account GitHub.
-3. La prima volta GitHub chiede di autorizzare l'app: conferma.
+2. Inserisci il nome utente e la password che ti sono stati dati.
+3. La prima volta scegli una password tua, di almeno 12 caratteri.
+
+Se la dimentichi, chiedi a chi gestisce il sito di reimpostarla.
 
 ## Le sezioni
 

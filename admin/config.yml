@@ -9,11 +9,11 @@ backend:
   name: github
   repo: Cirou/giama-menu
   branch: main
-  # URL del worker Cloudflare per il login (vedi README, sezione "Login del gestore").
-  # Sostituisci CAMBIA-QUI con il sottodominio workers.dev del tuo account Cloudflare.
-  base_url: https://sveltia-cms-auth.CAMBIA-QUI.workers.dev
+  # Accesso tramite Sveltia CMS Additions, su Cloudflare (vedi README, "Login del gestore").
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.ciroaiello.workers.dev
   commit_messages:
-    update: "Menu: aggiorna {{slug}} (da {{author-login}})"
+    update: "Menu: aggiorna {{slug}}"
     uploadMedia: "Menu: carica foto {{path}}"
     deleteMedia: "Menu: elimina foto {{path}}"
 

@@ -4,7 +4,7 @@ Sito statico della pizzeria Giamà: una home con il menu, la storia e gli ingred
 
 - **Nessun backend**: il sito è HTML/CSS/JS servito da GitHub Pages, i dati sono file JSON nel repository.
 - **Pannello di gestione**: [Sveltia CMS](https://sveltiacms.app/), che salva le modifiche come commit su GitHub. Pages ripubblica il sito in circa un minuto.
-- **Login**: un piccolo worker Cloudflare gratuito ([sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)) gestisce solo l'accesso con GitHub.
+- **Login**: [Sveltia CMS Additions](https://sveltiacms.app/en/docs/additions), un worker Cloudflare gratuito. Il gestore entra con nome utente e password, senza account GitHub.
 
 ## Struttura
 
@@ -48,27 +48,21 @@ npx serve -l 8080 .
 
 ### 2. Login del gestore (worker Cloudflare)
 
-Segui il README di [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth). In breve:
+Segue la [guida ufficiale](https://github.com/sveltia/sveltia-cms-additions/blob/main/docs/setup.md). In breve:
 
-1. **Worker**: crea un account Cloudflare (piano Free, nessuna carta richiesta) e pubblica il worker con il pulsante *Deploy to Cloudflare Workers* del README. Annota l'URL, del tipo `https://sveltia-cms-auth.<sottodominio>.workers.dev`.
-2. **GitHub App**: dal link precompilato nel README registra una GitHub App sul tuo account:
-   - Redirect / Callback URL: `<URL del worker>/callback`
-   - Permessi repository: *Contents: Read and write*, *Metadata: Read-only*, *Pull requests: Read and write*
-   - copia il **Client ID** e genera un **Client secret**
-   - *Install App* → installala solo sul repository `giama-menu`
-3. **Variabili del worker** (Cloudflare → worker → Settings → Variables and secrets):
-   - `GITHUB_CLIENT_ID` = Client ID
-   - `GITHUB_CLIENT_SECRET` = Client secret (tipo *Secret*)
-   - `ALLOWED_DOMAINS` = `cirou.github.io` (più l'eventuale dominio personalizzato, separati da virgola)
-4. In `admin/config.yml` sostituisci `CAMBIA-QUI` in `base_url` con il sottodominio del worker, poi fai commit.
+1. **Worker**: pubblicalo su Cloudflare con il pulsante *Deploy to Cloudflare* della guida. Chiede solo `ADMIN_SECRET`, da tenere nel gestore di password e mai nel repository.
+2. **Collegamento**: in `admin/config.yml` metti `auth_type: additions` e l'URL del worker in `base_url`.
+3. **Procedura guidata**: apri `/admin/`, scegli l'accesso con il segreto di amministrazione (*Use Admin Secret*) e segui i passi. Crea il primo amministratore e l'app GitHub, da installare **solo** sul repository `giama-menu`.
+
+Se dimentichi la password di amministratore, la stessa procedura permette di reimpostarla.
 
 ### 3. Accesso del gestore
 
-1. Il gestore crea un account GitHub gratuito.
-2. Repository → Settings → Collaborators → **Add people** → il suo username (accesso in scrittura). Lui accetta l'invito ricevuto via email.
-3. Da quel momento entra da `https://cirou.github.io/giama-menu/admin/` con **Accedi con GitHub**.
+1. Entra in `/admin/` come amministratore → *Administration* → *Users* → *Add User*, ruolo **Editor**.
+2. Lascia vuota l'email: finirebbe nello storico del repository, che è pubblico.
+3. Consegna al gestore nome utente e password provvisoria: al primo accesso ne sceglie una sua.
 
-Ogni salvataggio è un commit firmato con il suo utente: lo storico del repository mostra chi ha cambiato cosa, e qualsiasi modifica si può annullare.
+Ogni salvataggio è un commit con il nome di chi l'ha fatto: si vede chi ha cambiato cosa e qualsiasi modifica si può annullare.
 
 ### 4. QR code per i tavoli
 
