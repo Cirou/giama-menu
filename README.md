@@ -14,7 +14,7 @@ menu/ storia/ ingredienti/  pagine interne
 assets/app.js           legge i JSON e costruisce le pagine
 assets/style.css        stile (mobile-first)
 assets/img/             logo (SVG) e disegni (icone.svg)
-assets/font/            caratteri Sacramento e Montserrat (licenza OFL)
+assets/font/            caratteri Sacramento, Courgette e Montserrat (licenza OFL)
 content/menu.json       categorie e piatti
 content/info.json       nome, orari, contatti, avvisi
 content/storia.json     testi della pagina Storia

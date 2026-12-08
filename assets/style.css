@@ -7,6 +7,12 @@
 }
 
 @font-face {
+  font-family: "Courgette";
+  src: url("font/courgette-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Montserrat";
   src: url("font/montserrat-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
@@ -360,8 +366,11 @@ a {
   }
 }
 
+/* Nei nomi dei piatti un corsivo più pieno, leggibile anche in piccolo. */
 .piatto h3 {
-  font-size: 2rem;
+  font-family: "Courgette", "Segoe Script", cursive;
+  font-size: 1.4rem;
+  line-height: 1.25;
 }
 
 .piatto h3 small {
@@ -390,7 +399,7 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: -0.5rem;
+  margin-bottom: -0.2rem;
   text-align: center;
   transform: translateY(-50%);
 }
@@ -420,6 +429,7 @@ a {
 /* Riga "nome ——— prezzo". */
 .piatto-riga {
   align-self: center;
+  padding: 3px 0;
 }
 
 .piatto-riquadro + .piatto-riga {
